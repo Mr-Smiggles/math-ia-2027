@@ -1,5 +1,6 @@
 import json
 import matplotlib.pyplot as plt
+import statistics as st
 
 # convert the json into a list
 with open("response_1797388986579-mukwanago2026-ranked.json", "r", encoding="utf-8") as file:
@@ -21,6 +22,15 @@ print(teamNumber)
 print(teamName)
 print(teamRank)
 print(teamEPA)
+print("Number of teams: " + str(len(sample)))
+
+averageEPA = sum(teamEPA) / len(teamEPA)
+epaSD = st.pstdev(teamEPA)
+
+print("Average EPA: " + str(averageEPA))
+print("Standard Deviation: " + str(epaSD))
+# print("Test SD: " + str(st.pstdev([5, 4, 17, 12])))
+
 
 plt.scatter(teamRank, teamEPA)
 
